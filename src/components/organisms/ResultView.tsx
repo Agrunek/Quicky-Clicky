@@ -27,16 +27,15 @@ const ResultView = ({ id, includeDecission, name, restartFn, results, storeName 
     falseStartCount,
     matchesCount,
     maxTime,
+    meanMatchTime,
+    meanNoMatchTime,
     meanTime,
     minTime,
     noMatchesCount,
     sdTime,
     totalErrors,
     totalMatchErrors,
-    totalMatchTime,
     totalNoMatchErrors,
-    totalNoMatchTime,
-    totalTime,
   } = calculateStats(results);
 
   useEffect(() => {
@@ -102,21 +101,21 @@ const ResultView = ({ id, includeDecission, name, restartFn, results, storeName 
             Detailed results
           </Text>
           <Text variant="subheading" className="text-right">
-            Time [{Math.trunc(totalTime)} ms]
+            Time [{meanTime.toFixed(2)} ms]
           </Text>
           <Text variant="subheading" className="text-right">
             Errors [{totalErrors}]
           </Text>
           <Text variant="subheading">Match trials ({matchesCount})</Text>
           <Text variant="subheading" className="text-right">
-            {Math.trunc(totalMatchTime)} ms
+            {meanMatchTime.toFixed(2)} ms
           </Text>
           <Text variant="subheading" className="text-right">
             {totalMatchErrors}
           </Text>
           <Text variant="subheading">No-match trials ({noMatchesCount})</Text>
           <Text variant="subheading" className="text-right">
-            {Math.trunc(totalNoMatchTime)} ms
+            {meanNoMatchTime.toFixed(2)} ms
           </Text>
           <Text variant="subheading" className="text-right">
             {totalNoMatchErrors}

@@ -40,7 +40,7 @@ interface TrialResultStandard {
   reactionTimeMs: number;
 }
 
-const DEFAULT_TRIAL_COUNT = 5;
+const DEFAULT_TRIAL_COUNT = 10;
 const DEFAULT_KEY_CONFIRM = 'Space';
 const DEFAULT_EVALUATION_FUNCTION: EvaluateReactionFunction = (time) => ({ falseStart: false, reactionTimeMs: time });
 const MIN_DELAY_MS = 1500;
