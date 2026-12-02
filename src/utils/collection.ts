@@ -23,7 +23,7 @@ export const getRandomTextStyle = (): React.CSSProperties => {
 };
 
 /* eslint-disable-next-line @typescript-eslint/no-unused-vars */
-const getMatchChance = (history: TrialResult[], trialsRemaining: number) => {
+const getMatchChance = (_history: TrialResult[], _trialsRemaining: number) => {
   /* Placeholder for actual match chance calculation */
   return 0.5;
 };
