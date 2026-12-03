@@ -16,53 +16,68 @@ interface HistoryItemProps {
 
 const HistoryItem = ({ className, expanded, item, onDelete, onDetails }: HistoryItemProps) => {
   const { falseStartCount, maxTime, meanTime, minTime, sdTime } = calculateStats(item.attempt);
+  const stats = [
+    { label: 'False starts:', value: falseStartCount },
+    { label: 'Mean time:', value: `${meanTime.toFixed(2)} ms` },
+    { label: 'Min time:', value: `${Math.trunc(minTime)} ms` },
+    { label: 'Max time:', value: `${Math.trunc(maxTime)} ms` },
+    { label: 'SD time:', value: `${sdTime.toFixed(2)} ms` },
+  ];
 
   return (
     <div className={className}>
-      <Card className="relative flex flex-col gap-4 pr-14 sm:pr-16">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-4">
-            <Text as="h2" variant="subheading" className="text-2xl!">
+      <Card className="flex flex-col gap-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <Text as="h2" variant="subheading" className="text-xl! wrap-break-word sm:text-2xl!">
               {item.gameid}
             </Text>
-            <Text className="opacity-80">{new Date(item.timestamp).toLocaleString()}</Text>
+            <Text className="text-sm! opacity-80">{new Date(item.timestamp).toLocaleString()}</Text>
           </div>
-          {onDetails && (
-            <Button
-              onClick={onDetails}
-              variant="headless"
-              className="shrink-0 rounded-full px-2.5 py-1 transition hover:bg-app-hover"
-            >
-              <Text className="text-sm! font-semibold! tracking-wide! text-app-label! hover:underline">Details...</Text>
-            </Button>
+          {(onDetails || onDelete) && (
+            <div className="flex shrink-0 items-center gap-2">
+              {onDetails && (
+                <Button
+                  aria-expanded={expanded}
+                  onClick={onDetails}
+                  variant="headless"
+                  className="rounded-full border border-app-border px-3 py-1 text-base font-semibold text-app-label transition hover:bg-app-hover"
+                >
+                  {expanded ? 'Hide details' : 'Details'}
+                </Button>
+              )}
+              {onDelete && (
+                <Button
+                  aria-label="Delete attempt"
+                  onClick={onDelete}
+                  variant="headless"
+                  className="flex size-11 items-center justify-center rounded-xl border border-app-danger-border bg-app-danger-surface text-app-danger transition hover:bg-app-danger-hover"
+                >
+                  <DeleteIcon className="size-6! text-app-danger!" />
+                </Button>
+              )}
+            </div>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:flex sm:flex-wrap sm:justify-between sm:gap-3">
-          <Text>
-            False starts: <span className="font-semibold">{falseStartCount}</span>
-          </Text>
-          <Text>
-            Mean time: <span className="font-semibold">{meanTime.toFixed(2)} ms</span>
-          </Text>
-          <Text>
-            Min time: <span className="font-semibold">{Math.trunc(minTime)} ms</span>
-          </Text>
-          <Text>
-            Max time: <span className="font-semibold">{Math.trunc(maxTime)} ms</span>
-          </Text>
-          <Text>
-            SD time: <span className="font-semibold">{sdTime.toFixed(2)} ms</span>
-          </Text>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5">
+          {stats.map(({ label, value }, index) => (
+            <div
+              key={label}
+              className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-app-raised-border bg-app-raised px-2 py-2.5 text-center ${
+                index === stats.length - 1
+                  ? 'col-span-2 flex-row justify-between px-4 text-left sm:col-span-1 sm:col-start-2 sm:flex-col sm:justify-center sm:px-2 sm:text-center lg:col-start-auto'
+                  : ''
+              }`}
+            >
+              <Text as="span" className="text-sm! font-extrabold! tracking-tight! text-app-ink! sm:text-base!">
+                {label}
+              </Text>
+              <Text as="span" className="text-sm! font-extrabold! tracking-tight! text-app-ink! sm:text-base!">
+                {value}
+              </Text>
+            </div>
+          ))}
         </div>
-        {onDelete && (
-          <Button
-            onClick={onDelete}
-            variant="headless"
-            className="absolute top-4 right-3 rounded-xl border border-app-danger-border bg-app-danger-surface p-2 text-app-danger transition hover:bg-app-danger-hover"
-          >
-            <DeleteIcon className="size-7! text-app-danger!" />
-          </Button>
-        )}
       </Card>
       {expanded && (
         <Card className="mx-3 rounded-t-none border-t-0 px-3! sm:mx-8">
