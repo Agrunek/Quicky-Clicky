@@ -38,7 +38,6 @@ const HistoryItem = ({ className, expanded, item, onDelete, onDetails }: History
             <div className="flex shrink-0 items-center gap-2">
               {onDetails && (
                 <Button
-                  aria-expanded={expanded}
                   onClick={onDetails}
                   variant="headless"
                   className="rounded-full border border-app-border px-3 py-1 text-base font-semibold text-app-label transition hover:bg-app-hover"
@@ -48,7 +47,6 @@ const HistoryItem = ({ className, expanded, item, onDelete, onDetails }: History
               )}
               {onDelete && (
                 <Button
-                  aria-label="Delete attempt"
                   onClick={onDelete}
                   variant="headless"
                   className="flex size-11 items-center justify-center rounded-xl border border-app-danger-border bg-app-danger-surface text-app-danger transition hover:bg-app-danger-hover"
