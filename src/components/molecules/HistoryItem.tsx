@@ -85,7 +85,7 @@ const HistoryItem = ({ className, expanded, item, onDelete, onDetails }: History
             <div key={idx} className="flex flex-col">
               <div className="flex items-center px-2">
                 <Text variant="subheading" className="w-8">
-                  {idx}.
+                  {idx + 1}.
                 </Text>
                 {trial.falseStart ? (
                   <Text>FALSE START</Text>
